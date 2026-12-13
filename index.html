@@ -3840,7 +3840,7 @@ function saveProfile(){
   closeProfile();
   updateHeader();
   render();
-  AppLogin629.maybe();
+  /* 기존 사용자의 자동 로그인 팝업을 띄우지 않음. */
 }
 
 
@@ -10592,7 +10592,7 @@ const Care622=(()=>{
  window.go=function(tab){const a=geolAccess();if(tab==='admin'&&!a.isManager||tab==='register'&&!geolCanRegister()){alert(deny);return;}if(state.tab==='members'&&tab!=='members')Care622.leave();state.tab=tab;render();};
  window.versionText=()=> 'V6.29';
  // Start one asynchronous JSONP request only after the complete program is defined.
- async function boot(){showInitialSplash();showInitialLoading();bindHeaderActions();let timer;try{const raw=await Promise.race([call('getDataJson'),new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error('서버 응답 시간이 초과되었습니다.')),20000);})]);const result=typeof raw==='string'?JSON.parse(raw):raw;if(!result||!result.ok||!Array.isArray(result.adminRoles))throw new Error('최신 권한 데이터를 받지 못했습니다.');if(!geolServerCompatible(result))throw new Error('Apps Script 배포 버전이 호환되지 않습니다. V6.20 이상 서버 배포를 확인해주세요.');INITIAL_DATA_RECEIVED=true;applyLoadedData(result);updateNav();AppLogin629.maybe();}catch(e){view.innerHTML='<section class="page"><div class="card"><div class="section-head">연결 오류</div><div class="count">'+esc(e.message||e)+'</div><button class="save" onclick="location.reload()">다시 연결</button></div></section>';}finally{clearTimeout(timer);hideInitialSplash();}}
+ async function boot(){showInitialSplash();showInitialLoading();bindHeaderActions();let timer;try{const raw=await Promise.race([call('getDataJson'),new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error('서버 응답 시간이 초과되었습니다.')),20000);})]);const result=typeof raw==='string'?JSON.parse(raw):raw;if(!result||!result.ok||!Array.isArray(result.adminRoles))throw new Error('최신 권한 데이터를 받지 못했습니다.');if(!geolServerCompatible(result))throw new Error('Apps Script 배포 버전이 호환되지 않습니다. V6.20 이상 서버 배포를 확인해주세요.');INITIAL_DATA_RECEIVED=true;applyLoadedData(result);updateNav();/* 기존 사용자의 자동 로그인 팝업을 띄우지 않음. */}catch(e){view.innerHTML='<section class="page"><div class="card"><div class="section-head">연결 오류</div><div class="count">'+esc(e.message||e)+'</div><button class="save" onclick="location.reload()">다시 연결</button></div></section>';}finally{clearTimeout(timer);hideInitialSplash();}}
  document.addEventListener('DOMContentLoaded',boot,{once:true});
 })();
 </script>
